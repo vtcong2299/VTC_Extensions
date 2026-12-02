@@ -1,8 +1,8 @@
 {
   "name": "com.vtcong.extensions",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "displayName": "VTC Extensions",
-  "description": "Ham mo rong (Transform, Vector, String, List, Dictionary, Color, DateTime...), Utils (ma hoa, thoi gian, doi so, rung, thiet bi, validate, reflection) va cac component dung chung: CameraForward, QuickOutline, Scroll_Texture, mui ten tutorial, FPS counter, BigNumber.",
+  "description": "Ham mo rong (Transform, Vector, String, List, Dictionary, Color, DateTime...) va Utils (ma hoa, thoi gian, doi so, rung, thiet bi, validate, reflection).",
   "unity": "2021.3",
   "author": {
     "name": "vtcong2299",
@@ -13,10 +13,5 @@
     "url": "https://github.com/vtcong2299/VTC_Extensions.git"
   },
   "keywords": ["extensions", "utility", "unity"],
-  "dependencies": {
-    "com.unity.ugui": "2.0.0"
-  },
-  "vtcongDependencies": [
-    { "name": "com.vtcong.custombehaviour", "url": "https://github.com/vtcong2299/VTC_CustomBehavior.git", "assembly": "vtcong.custombehaviour.runtime" }
-  ]
+  "dependencies": {}
 }

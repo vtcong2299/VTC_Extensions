@@ -1,12 +1,7 @@
 {
     "name": "vtcong.extensions.runtime",
     "rootNamespace": "Vtcong",
-    "references": [
-        "UnityEngine.UI",
-        "Unity.TextMeshPro",
-        "vtcong.custombehaviour.runtime",
-        "Unity.RenderPipelines.Universal.Runtime"
-    ],
+    "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
@@ -14,12 +9,6 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [],
-    "versionDefines": [
-        {
-            "name": "com.unity.render-pipelines.universal",
-            "expression": "",
-            "define": "VTC_URP"
-        }
-    ],
+    "versionDefines": [],
     "noEngineReferences": false
 }

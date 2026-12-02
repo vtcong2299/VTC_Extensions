@@ -4,6 +4,13 @@ Tất cả thay đổi đáng chú ý của VTC Extensions được ghi ở đâ
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 đánh số theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [2.0.0] - 2026-12-02
+
+### Removed
+- Thư mục `Runtime/Others` (CameraForward, QuickOutline, Scroll_Texture, mũi tên tutorial,
+  BigNumberExtension, BotPoint, SC_FPSCounter). Các component này không còn nằm trong package.
+- Phụ thuộc VTC Custom Behaviour và `com.unity.ugui`. Package trở lại không phụ thuộc gì.
+
 ## [1.1.0] - 2026-12-02
 
 ### Added
