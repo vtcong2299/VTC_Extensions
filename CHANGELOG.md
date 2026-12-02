@@ -4,6 +4,14 @@ Tất cả thay đổi đáng chú ý của VTC Extensions được ghi ở đâ
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 đánh số theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [4.0.0] - 2026-12-02
+
+### Removed
+- `ColorUtils` và `WaitUtils`: chứa bảng màu và thời gian chờ riêng của một game, không dùng chung được.
+  Project cần thì tự khai báo hằng số của mình.
+- Các hằng số trong `Vector3Utils` (`One1`, `OneP5`, `ZeroP30`...) và class `Vector2Utils`. `Vector3Utils`
+  giữ lại `FastDistance` và `FastLerp`.
+
 ## [3.0.1] - 2026-12-02
 
 ### Fixed

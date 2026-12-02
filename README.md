@@ -3,7 +3,7 @@
 Hàm mở rộng cho Transform, Vector, String, List/Array, Dictionary, Color, Camera, DateTime, Audio,
 RectTransform, Bool, Float (namespace `Vtcong.Extensions`) và các tiện ích trong namespace `Vtcong.Utils`:
 mã hoá (EncryptionUtils), NumberConverter, TimeUtils, VibrationUtils, DeviceUtils, EmailValidator,
-IPValidator, ReflectionUtils, AutoReferencer, MathUtils, WaitUtils, Pair...
+IPValidator, ReflectionUtils, AutoReferencer, MathUtils, Pair...
 
 ## Cài đặt
 
