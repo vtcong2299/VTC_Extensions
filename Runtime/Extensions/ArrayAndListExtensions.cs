@@ -51,7 +51,10 @@ namespace Vtcong.Extensions
 
             for (int i = 0; i < addedList.Count; i++)
             {
-                itemList.Add(addedList[i]);
+                if (!itemList.Contains(addedList[i]))
+                {
+                    itemList.Add(addedList[i]);
+                }
             }
         }
 
@@ -79,9 +82,10 @@ namespace Vtcong.Extensions
                 return;
             }
 
+            // list null không thay được bằng list mới qua extension method (list mới sẽ bị mất)
             if (itemList == null)
             {
-                itemList = new List<int>(maximumListCount);
+                throw new ArgumentNullException(nameof(itemList));
             }
 
             if (itemList.Count >= maximumListCount)
@@ -149,8 +153,8 @@ namespace Vtcong.Extensions
             T temp;
             for(int i = array.Length - 1; i > 0; i--)
             {
-                // Get a random position lower than i
-                int randomPosition = UnityEngine.Random.Range(0,i);
+                // vị trí ngẫu nhiên từ 0 tới i, gồm cả i
+                int randomPosition = UnityEngine.Random.Range(0, i + 1);
                 // Swap values
                 temp = array[i];
                 array[i] = array[randomPosition];
@@ -167,8 +171,8 @@ namespace Vtcong.Extensions
             T temp;
             for(int i = list.Count - 1; i > 0; i--)
             {
-                // Get a random position lower than i
-                int randomPosition = UnityEngine.Random.Range(0,i);
+                // vị trí ngẫu nhiên từ 0 tới i, gồm cả i
+                int randomPosition = UnityEngine.Random.Range(0, i + 1);
                 // Swap values
                 temp = list[i];
                 list[i] = list[randomPosition];

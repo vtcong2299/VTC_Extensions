@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using System.Globalization;
 using System.Numerics;
 using System.Text;
 using UnityEngine;
@@ -46,7 +47,10 @@ namespace Vtcong.Utils
 
 		public static string ToStringN0(this BigInteger bigInt, NumberLengthType lengthType)
 		{
-			string str = /*bigInt.ToString();*/bigInt + "";
+			// dấu âm xử lý riêng, nếu không "-123" thành "-,123"
+			if (bigInt.Sign < 0) return "-" + BigInteger.Negate(bigInt).ToStringN0(lengthType);
+
+			string str = bigInt.ToString(CultureInfo.InvariantCulture);
 			int maxLength = GetMaxLength(lengthType);
 			int length = str.Length;
 			if (length <= maxLength)
@@ -107,7 +111,8 @@ namespace Vtcong.Utils
 			numberBuilder.Clear();
 			BigInteger number = _number / MathUtils.PowBigInt(10, a * 3 - 2);
 			float numberFloat = (float) number / 100;
-			numberBuilder.AppendFormat("{0:#,###,##0.##} ", numberFloat);
+			// InvariantCulture: máy tiếng Việt/Đức sẽ dùng dấu phẩy thập phân, lẫn với dấu "," phân tách hàng nghìn
+			numberBuilder.AppendFormat(CultureInfo.InvariantCulture, "{0:#,###,##0.##} ", numberFloat);
 			numberBuilder.Append(GetUnit(a));
 			//return numberBuilder.ToString();
 			return numberBuilder + "";

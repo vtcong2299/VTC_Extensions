@@ -7,6 +7,9 @@ namespace Vtcong.Extensions
 {
     public static class StringExtension
     {
+        private static readonly Regex NumericRegex = new Regex(@"^-?[0-9]*\.?[0-9]+$");
+        private static readonly Regex DigitsRegex = new Regex(@"[0-9]+");
+
         public static bool IsNullOrWhitespace(this string str)
         {
             if (!string.IsNullOrEmpty(str))
@@ -42,14 +45,14 @@ namespace Vtcong.Extensions
         /// </summary>
         public static bool IsNumeric(this string str)
         {
-            return (!string.IsNullOrEmpty(str)) && (new Regex(@"^-?[0-9]*\.?[0-9]+$").IsMatch(str.Trim()));
+            return (!string.IsNullOrEmpty(str)) && NumericRegex.IsMatch(str.Trim());
         }
         /// <summary>
         /// Returns true if the string contains a numeric sequence, false otherwise.
         /// </summary>
         public static bool ContainsNumeric(this string str)
         {
-            return (!string.IsNullOrEmpty(str)) && (new Regex(@"[0-9]+").IsMatch(str));
+            return (!string.IsNullOrEmpty(str)) && DigitsRegex.IsMatch(str);
         }
         /// <summary>
         /// Extension for string.IsNullOrEmpty(). Returns true if the string is null or empty, false otherwise.
@@ -69,9 +72,8 @@ namespace Vtcong.Extensions
         {
             if (str.IsNullOrEmpty()) { return str; }
 
-            // get globalization info
-            CultureInfo cultureInfo = System.Threading.Thread.CurrentThread.CurrentCulture;
-            TextInfo textInfo = cultureInfo.TextInfo;
+            // InvariantCulture: CurrentCulture tiếng Thổ Nhĩ Kỳ đổi "i" thành "İ"
+            TextInfo textInfo = CultureInfo.InvariantCulture.TextInfo;
 
             // convert to title case
             return textInfo.ToTitleCase(str);
@@ -213,10 +215,12 @@ namespace Vtcong.Extensions
 
         public static int OccurenceCount(this string str, string val)
         {
+            if (string.IsNullOrEmpty(str) || string.IsNullOrEmpty(val)) return 0;
+
             int occurrences = 0;
             int startingIndex = 0;
 
-            while ((startingIndex = str.IndexOf(val, startingIndex)) >= 0)
+            while ((startingIndex = str.IndexOf(val, startingIndex, StringComparison.Ordinal)) >= 0)
             {
                 ++occurrences;
                 ++startingIndex;
@@ -250,36 +254,16 @@ namespace Vtcong.Extensions
             return source.IndexOf(toCheck, comp) >= 0;
         }
 
+        // string có sẵn EndsWith nên "a".EndsWith(b) luôn gọi bản của .NET; bản này chỉ chạy khi gọi StringExtension.EndsWith(a, b)
         public static bool EndsWith(this string a, string b)
         {
-            int ap = a.Length - 1;
-            int bp = b.Length - 1;
-
-            while (ap >= 0 && bp >= 0 && a[ap] == b[bp])
-            {
-                ap--;
-                bp--;
-            }
-            return (bp < 0 && a.Length >= b.Length) ||
-
-                    (ap < 0 && b.Length >= a.Length);
+            return a.EndsWith(b, StringComparison.Ordinal);
         }
 
+        // string có sẵn StartsWith nên "a".StartsWith(b) luôn gọi bản của .NET; bản này chỉ chạy khi gọi StringExtension.StartsWith(a, b)
         public static bool StartsWith(this string a, string b)
         {
-            int aLen = a.Length;
-            int bLen = b.Length;
-            int ap = 0; int bp = 0;
-
-            while (ap < aLen && bp < bLen && a[ap] == b[bp])
-            {
-                ap++;
-                bp++;
-            }
-
-            return (bp == bLen && aLen >= bLen) ||
-
-                    (ap == aLen && bLen >= aLen);
+            return a.StartsWith(b, StringComparison.Ordinal);
         }
 
         public static bool RegexMatch(this string a, string b)

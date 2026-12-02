@@ -15,14 +15,8 @@ namespace Vtcong.Extensions
         /// <returns></returns>
         public static bool AddIfKeyNotPresent<TKey, TValue>(this Dictionary<TKey, TValue> dict, TKey key, TValue value)
         {
-            try
-            {
-                dict.Add(key, value);
-            }
-            catch(System.Exception)
-            {
-                return false;
-            }
+            if (dict.ContainsKey(key)) return false;
+            dict.Add(key, value);
             return true;
         }
         /// <summary>
@@ -35,14 +29,7 @@ namespace Vtcong.Extensions
         /// <param name="value">The value for the key.</param>
         public static void AddOrUpdate<TKey, TValue>(this Dictionary<TKey, TValue> dict, TKey key, TValue value)
         {
-            try
-            {
-                dict.Add(key, value);
-            }
-            catch(System.Exception)
-            {
-                dict[key] = value;
-            }
+            dict[key] = value;
         }
         /// <summary>
         /// Tries to add the key-value to the dictionary. Returns true if successful, false otherwise.

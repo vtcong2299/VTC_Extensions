@@ -31,6 +31,12 @@ var darker = Color.red.Darker();
 var seconds = TimeUtils.ConvertToTimeInSecond(System.DateTime.Now);
 ```
 
+Lưu ý:
+- `TimeUtils` đếm số giây từ 01/01/2015 trên UTC, không lệch khi chuyển giờ mùa hè. Người chơi đổi
+  giờ máy vẫn làm thay đổi kết quả; timer cần chống gian lận thì gọi `TimeUtils.Setup(giờ server)`.
+- Chuỗi số, ngày, vector dùng `InvariantCulture`: luôn là "1,234.5", không đổi theo ngôn ngữ máy.
+- `Shuffle`, `ShuffleArray`, `ShuffleList`, `GameHelper.MixElementList` xáo ngay trên list truyền vào.
+
 ## Công cụ Editor
 
 **Apply Prefabs** (`GameObject > Apply Prefabs` hoặc `MyTool > Apply Prefabs`, phím tắt Ctrl+Shift+Z):

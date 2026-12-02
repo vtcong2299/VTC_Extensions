@@ -17,7 +17,7 @@ namespace Vtcong.Extensions
         /// <param name="b">blue</param>
         /// <param name="a">alpha</param>
         /// <returns>The new Color.</returns>
-        public static Color ColorFrom256(this Color color, float r, float g, float b, float a = 256) { return new Color(r / 255f, g / 255f, b / 255f, a / 255f); }
+        public static Color ColorFrom256(this Color color, float r, float g, float b, float a = 255) { return new Color(r / 255f, g / 255f, b / 255f, a / 255f); }
         /// <summary>
         /// Returns a new Color with the given settings.
         /// </summary>
@@ -25,7 +25,7 @@ namespace Vtcong.Extensions
         /// <param name="g">green</param>
         /// <param name="b">blue</param>
         /// <param name="a">alpha</param>
-        public static Color ColorFrom256(float r, float g, float b, float a = 256) { return new Color(r / 255f, g / 255f, b / 255f, a / 255f); }
+        public static Color ColorFrom256(float r, float g, float b, float a = 255) { return new Color(r / 255f, g / 255f, b / 255f, a / 255f); }
 
         /// <summary>
         /// Returns a Color lighter than the given color.
@@ -104,7 +104,7 @@ namespace Vtcong.Extensions
         /// <returns></returns>
 		public static bool IsApproximatelyWhite(this Color color)
         {
-            return color.r + color.g + color.b >= 1 - Mathf.Epsilon;
+            return color.r + color.g + color.b >= 3 - Mathf.Epsilon;
         }
         /// <summary>
         /// Returns an opaque (no transparency) version of the given Color.

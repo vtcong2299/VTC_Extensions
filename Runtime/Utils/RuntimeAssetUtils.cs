@@ -37,7 +37,8 @@ namespace Vtcong.Utils
         {
             if (objects == null || objects.Length == 0) { return null; }
             List<T> list = new List<T>();
-            for (int i = 0; i < objects.Length; i++) { list.Add((T)objects[i]); }
+            // bỏ qua asset khác kiểu thay vì ném InvalidCastException
+            for (int i = 0; i < objects.Length; i++) { if (objects[i] is T item) list.Add(item); }
             return list.ToArray();
         }
     }

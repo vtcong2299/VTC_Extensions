@@ -258,7 +258,7 @@ namespace Vtcong.Extensions
         /// <param name="angle">Euler angle X.</param>
         public static void SetRotationX(this Transform transform, float angle)
         {
-            transform.eulerAngles = new Vector3(angle, 0, 0);
+            var euler = transform.eulerAngles; euler.x = angle; transform.eulerAngles = euler;
         }
         /// <summary>
         /// Sets the Y rotation.
@@ -267,7 +267,7 @@ namespace Vtcong.Extensions
         /// <param name="angle">Euler angle Y.</param>
         public static void SetRotationY(this Transform transform, float angle)
         {
-            transform.eulerAngles = new Vector3(0, angle, 0);
+            var euler = transform.eulerAngles; euler.y = angle; transform.eulerAngles = euler;
         }
         /// <summary>
         /// Sets the Z rotation.
@@ -276,7 +276,7 @@ namespace Vtcong.Extensions
         /// <param name="angle">Euler angle Z.</param>
         public static void SetRotationZ(this Transform transform, float angle)
         {
-            transform.eulerAngles = new Vector3(0, 0, angle);
+            var euler = transform.eulerAngles; euler.z = angle; transform.eulerAngles = euler;
         }
         /// <summary>
         /// Sets the local X rotation.
@@ -285,7 +285,7 @@ namespace Vtcong.Extensions
         /// <param name="angle">Euler angle X.</param>
         public static void SetLocalRotationX(this Transform transform, float angle)
         {
-            transform.localRotation = Quaternion.Euler(new Vector3(angle, 0, 0));
+            var euler = transform.localEulerAngles; euler.x = angle; transform.localEulerAngles = euler;
         }
         /// <summary>
         /// Sets the local Y rotation.
@@ -294,7 +294,7 @@ namespace Vtcong.Extensions
         /// <param name="angle">Euler angle Y.</param>
         public static void SetLocalRotationY(this Transform transform, float angle)
         {
-            transform.localRotation = Quaternion.Euler(new Vector3(0, angle, 0));
+            var euler = transform.localEulerAngles; euler.y = angle; transform.localEulerAngles = euler;
         }
         /// <summary>
         /// Sets the local Z rotation.
@@ -303,7 +303,7 @@ namespace Vtcong.Extensions
         /// <param name="angle">Euler angle Z.</param>
         public static void SetLocalRotationZ(this Transform transform, float angle)
         {
-            transform.localRotation = Quaternion.Euler(new Vector3(0, 0, angle));
+            var euler = transform.localEulerAngles; euler.z = angle; transform.localEulerAngles = euler;
         }
         /// <summary>
         /// Resets the rotation to 0, 0, 0
@@ -492,7 +492,7 @@ namespace Vtcong.Extensions
         /// <param name="z">Z scale multiplier.</param>
         public static void ScaleByXYZ(this Transform transform, float x, float y, float z)
         {
-            transform.localScale = new Vector3(x, y, z);
+            transform.localScale = new Vector3(transform.localScale.x * x, transform.localScale.y * y, transform.localScale.z * z);
         }
         /// <summary>
         /// Scale this transform in the X, Y and Z directions.
@@ -568,7 +568,7 @@ namespace Vtcong.Extensions
         /// <param name="transform">The transform.</param>
         public static void FlipXYZ(this Transform transform)
         {
-            transform.SetScaleXYZ(-transform.localScale.z, -transform.localScale.y, -transform.localScale.z);
+            transform.SetScaleXYZ(-transform.localScale.x, -transform.localScale.y, -transform.localScale.z);
         }
         /// <summary>
         /// Sets all scale values to the absolute values.

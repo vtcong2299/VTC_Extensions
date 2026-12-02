@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using UnityEngine;
 
 namespace Vtcong.Extensions
@@ -63,13 +64,13 @@ namespace Vtcong.Extensions
         /// <param name="v2">The Vector2.</param>
         /// <param name="decimals">Number of decimals.</param>
         /// <returns></returns>
-        public static string ToString(this Vector2 v2, int decimals = 0) { return "(" + Math.Round(v2.x, decimals) + ", " + Math.Round(v2.y, decimals) + ")"; }
+        public static string ToString(this Vector2 v2, int decimals = 0) { return string.Format(CultureInfo.InvariantCulture, "({0}, {1})", Math.Round(v2.x, decimals), Math.Round(v2.y, decimals)); }
         /// <summary>
         /// Returns a Vector3 to a string in X, Y format.
         /// </summary>
         /// <param name="v2">The Vector2.</param>
         /// <returns></returns>
-        public static string ToString(this Vector2 v2) { return "(" + v2.x + ", " + v2.y + ")"; }
+        public static string ToString(this Vector2 v2) { return string.Format(CultureInfo.InvariantCulture, "({0}, {1})", v2.x, v2.y); }
         #endregion
 
         #region Vector3
@@ -138,13 +139,13 @@ namespace Vtcong.Extensions
         /// <param name="v3">The Vector3.</param>
         /// <param name="decimals">Number of decimals.</param>
         /// <returns></returns>
-        public static string ToString(this Vector3 v3, int decimals = 0) { return "(" + Math.Round(v3.x, decimals) + ", " + Math.Round(v3.y, decimals) + ", " + Math.Round(v3.z, decimals) + ")"; }
+        public static string ToString(this Vector3 v3, int decimals = 0) { return string.Format(CultureInfo.InvariantCulture, "({0}, {1}, {2})", Math.Round(v3.x, decimals), Math.Round(v3.y, decimals), Math.Round(v3.z, decimals)); }
         /// <summary>
         /// Returns a Vector3 to a string in X, Y format.
         /// </summary>
         /// <param name="v3">The Vector3.</param>
         /// <returns></returns>
-        public static string ToStringXY(this Vector3 v3) { return "(" + v3.x + ", " + v3.y + ")"; }
+        public static string ToStringXY(this Vector3 v3) { return string.Format(CultureInfo.InvariantCulture, "({0}, {1})", v3.x, v3.y); }
         #endregion
 
         #region Rect

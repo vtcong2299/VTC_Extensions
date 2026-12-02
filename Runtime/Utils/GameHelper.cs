@@ -6,24 +6,16 @@ namespace Vtcong.Utils
 {
 	public class GameHelper
 	{
+		/// <summary>Xáo trộn ngay trên list truyền vào (Fisher-Yates) và trả về chính list đó.</summary>
 		public static List<string> MixStringList(List<string> strList)
 		{
-			int index = Random.Range(0, strList.Count);
-			for (int i = 0; i < strList.Count; i++)
-			{
-				var temp = strList[i];
-				strList[i] = strList[index];
-				strList[index] = temp;
-				index = Random.Range(0, strList.Count);
-			}
-
-			return strList;
+			return MixElementList(strList);
 		}
 
 		public static List<string> MixTwoListString(List<string> prefix, List<string> suffixes)
 		{
 			List<string> listOutput = new List<string>();
-			int count = prefix.Count;
+			int count = Mathf.Min(prefix.Count, suffixes.Count);
 			prefix = MixStringList(prefix);
 			suffixes = MixStringList(suffixes);
 			for (int i = 0; i < count; i++)
@@ -41,23 +33,21 @@ namespace Vtcong.Utils
 
 		public static string TrimEnd(string source, string value)
 		{
-			if (!source.EndsWith(value))
+			if (string.IsNullOrEmpty(value) || !source.EndsWith(value, System.StringComparison.Ordinal))
 				return source;
 
-			return source.Remove(source.LastIndexOf(value));
+			return source.Substring(0, source.Length - value.Length);
 		}
 
 		#region Json conver
 
+		/// <summary>Xáo trộn ngay trên list truyền vào (Fisher-Yates) và trả về chính list đó.</summary>
 		public static List<T> MixElementList<T>(List<T> param)
 		{
-			int index = Random.Range(0, param.Count);
-			for (int i = 0; i < param.Count; i++)
+			for (int i = param.Count - 1; i > 0; i--)
 			{
-				var temp = param[i];
-				param[i] = param[index];
-				param[index] = temp;
-				index = Random.Range(0, param.Count);
+				int index = Random.Range(0, i + 1);
+				(param[i], param[index]) = (param[index], param[i]);
 			}
 
 			return param;
@@ -65,10 +55,10 @@ namespace Vtcong.Utils
 
 		public static List<T> FromJson<T>(string json)
 		{
-			if (json == string.Empty)
+			if (string.IsNullOrEmpty(json))
 				return new List<T>();
 			Wrapper<T> wrapper = JsonUtility.FromJson<Wrapper<T>>(json);
-			return wrapper.Items;
+			return wrapper?.Items ?? new List<T>();
 		}
 
 		public static string ToJson<T>(List<T> array)

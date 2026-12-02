@@ -67,8 +67,9 @@ namespace Vtcong.Utils
 
         public static bool IsTablet()
         {
-            float inch = Mathf.Sqrt((WidthPixels * HeightPixels) + (WidthPixels * HeightPixels));
-            inch = inch / DensityDPI;
+            // ngoài Android hoặc chưa đọc được DPI thì coi là điện thoại
+            if (DensityDPI <= 0) return false;
+            float inch = Mathf.Sqrt((float) WidthPixels * WidthPixels + (float) HeightPixels * HeightPixels) / DensityDPI;
             return inch > 6.6f;
         }
     }

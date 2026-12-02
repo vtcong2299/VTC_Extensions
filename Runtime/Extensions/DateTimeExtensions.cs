@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 
 namespace Vtcong.Extensions
 {
@@ -100,26 +101,26 @@ namespace Vtcong.Extensions
         /// </summary>
         /// <param name="date">Date.</param>
         /// <returns>The string representation according to the format.</returns>
-        public static string ToDdMmYySlash(this DateTime date) { return date.ToString("dd/MM/yy"); }
+        public static string ToDdMmYySlash(this DateTime date) { return date.ToString("dd/MM/yy", CultureInfo.InvariantCulture); }
         /// <summary>
         /// Formats the given DateTime to "dd.MM.yy".
         /// </summary>
         /// <param name="date">Date.</param>
         /// <returns>The string representation according to the format.</returns>
-        public static string ToDdMmYyDot(this DateTime date) { return date.ToString("dd.MM.yy"); }
+        public static string ToDdMmYyDot(this DateTime date) { return date.ToString("dd.MM.yy", CultureInfo.InvariantCulture); }
         /// <summary>
         /// Formats the given DateTime to "dd-MM-yy".
         /// </summary>
         /// <param name="date">Date.</param>
         /// <returns>The string representation according to the format.</returns>
-        public static string ToDdMmYyHyphen(this DateTime date) { return date.ToString("dd-MM-yy"); }
+        public static string ToDdMmYyHyphen(this DateTime date) { return date.ToString("dd-MM-yy", CultureInfo.InvariantCulture); }
         /// <summary>
         /// Formats the given DateTime to "dd*MM*yy" by applying the given separator.
         /// </summary>
         /// <param name="date">Date.</param>
         /// <param name="separator">The given separator.</param>
         /// <returns>The string representation according to the format.</returns>
-        public static string ToDdMmYyWithSep(this DateTime date, string separator) { return date.ToString(string.Format("dd{0}MM{0}yy", separator)); }
+        public static string ToDdMmYyWithSep(this DateTime date, string separator) { return date.ToString(string.Format("dd{0}MM{0}yy", separator), CultureInfo.InvariantCulture); }
         #endregion
 
         #region DD/MM/YYYY methods
@@ -128,26 +129,26 @@ namespace Vtcong.Extensions
         /// </summary>
         /// <param name="date">Date.</param>
         /// <returns>The string representation according to the format.</returns>
-        public static string ToDdMmYyyySlash(this DateTime date) { return date.ToString("dd/MM/yyyy"); }
+        public static string ToDdMmYyyySlash(this DateTime date) { return date.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture); }
         /// <summary>
         /// Formats the given DateTime to "dd.MM.yyyy".
         /// </summary>
         /// <param name="date">Date.</param>
         /// <returns>The string representation according to the format.</returns>
-        public static string ToDdMmYyyyDot(this DateTime date) { return date.ToString("dd.MM.yyyy"); }
+        public static string ToDdMmYyyyDot(this DateTime date) { return date.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture); }
         /// <summary>
         /// Formats the given DateTime to "dd-MM-yyyy".
         /// </summary>
         /// <param name="date">Date.</param>
         /// <returns>The string representation according to the format.</returns>
-        public static string ToDdMmYyyyHyphen(this DateTime date) { return date.ToString("dd-MM-yyyy"); }
+        public static string ToDdMmYyyyHyphen(this DateTime date) { return date.ToString("dd-MM-yyyy", CultureInfo.InvariantCulture); }
         /// <summary>
         /// Formats the given DateTime to "dd*MM*yyyy" by applying the given separator.
         /// </summary>
         /// <param name="date">Date.</param>
         /// <param name="separator">The prefered separator.</param>
         /// <returns>The string representation according to the format.</returns>
-        public static string ToDdMmYyyyWithSep(this DateTime date, string separator) { return date.ToString(string.Format("dd{0}MM{0}yyyy", separator)); }
+        public static string ToDdMmYyyyWithSep(this DateTime date, string separator) { return date.ToString(string.Format("dd{0}MM{0}yyyy", separator), CultureInfo.InvariantCulture); }
         #endregion
         #endregion
     }

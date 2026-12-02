@@ -12,6 +12,8 @@ namespace Vtcong.Utils
     {
         private static float DeviceDiagonalSizeInInches()
         {
+            // Screen.dpi = 0 khi Unity không đọc được DPI (một số máy Android, Editor)
+            if (Screen.dpi <= 0) return 0f;
             float screenWidth = Screen.width / Screen.dpi;
             float screenHeight = Screen.height / Screen.dpi;
             float diagonalInches = Mathf.Sqrt(Mathf.Pow(screenWidth, 2) + Mathf.Pow(screenHeight, 2));

@@ -4,6 +4,44 @@ Tất cả thay đổi đáng chú ý của VTC Extensions được ghi ở đâ
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 đánh số theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [3.0.0] - 2026-12-02
+
+### Removed
+- `IListExtensions`: trùng chữ ký với `ArrayAndListExtensions`, làm `list.Shuffle()` lỗi biên dịch
+  (gọi mơ hồ). Các hàm vẫn có trong `ArrayAndListExtensions`.
+
+### Changed
+- Các field `static` trong `Vector3Utils`, `ColorUtils`, `WaitUtils` thành `readonly`, để không thể vô
+  tình sửa giá trị dùng chung.
+- `AddRangeNoDuplicate` lọc trùng đúng như tên. `AddValueToList` với list null ném
+  `ArgumentNullException` thay vì âm thầm bỏ mất giá trị.
+- `TimeUtils` tính trên UTC: không lệch khi chuyển giờ mùa hè. Với múi giờ không có giờ mùa hè (như
+  Việt Nam) giá trị trùng bản cũ nên dữ liệu đã lưu vẫn dùng được. Thời điểm trước 2015 trả về 0.
+- Chuỗi số, ngày, vector (`NumberConverter`, `DateTimeExtensions`, `VectorExtensions.ToString`) và
+  `ToTitleCase` dùng `InvariantCulture`, không đổi theo ngôn ngữ máy.
+- `VibrationUtils` dùng `VibrationEffect` trên Android 8 trở lên. `Vibrate()` gọi `Handheld.Vibrate`,
+  nên Unity tự thêm quyền `VIBRATE`.
+
+### Fixed
+- `ShuffleArray`, `ShuffleList`, `GameHelper.MixElementList`/`MixStringList` xáo lệch (phần tử không bao
+  giờ giữ nguyên chỗ).
+- `SetRotationX/Y/Z`, `SetLocalRotationX/Y/Z` xoá hai trục còn lại. `ScaleByXYZ(x, y, z)` gán thay vì
+  nhân. `FlipXYZ` lấy trục z cho x.
+- `ColorFrom256` alpha mặc định 256 (lớn hơn 1). `IsApproximatelyWhite` coi màu đỏ thuần là trắng.
+- `TimeUtils.FormatTime` thừa dấu phân cách ("1d:", "5m ").
+- `NumberConverter.ToStringN0` với số âm ra "-,123".
+- `VibrationUtils.Vibrate()` gọi hàm Android không tồn tại.
+- `DisplayMetricsAndroid.IsTablet` sai công thức đường chéo và chia cho 0 ngoài Android;
+  `DeviceUtils` chia cho 0 khi `Screen.dpi` = 0.
+- `IPValidator` chấp nhận chuỗi chỉ chứa một IP ở giữa ("abc 1.2.3.4.5").
+- `EncryptionUtils`, `EmailValidator` dùng biến static chung, gọi từ nhiều thread ghi đè lẫn nhau.
+- `ReflectionUtils` quét lại toàn bộ assembly mỗi lần; message lỗi có `{` gây `FormatException`.
+- `RuntimeAssetUtils.GetScriptableObjectArray` ném `InvalidCastException` khi thư mục có asset khác kiểu.
+- `GameHelper.MixTwoListString` vượt chỉ số khi hai list khác độ dài; `TrimEnd` so sánh theo culture.
+- `DictionaryExtensions.AddOrUpdate`/`AddIfKeyNotPresent` dùng exception để điều khiển luồng.
+- `StringExtension`: `OccurenceCount` với chuỗi rỗng ném lỗi; Regex được tạo mới mỗi lần gọi;
+  `StringExtension.EndsWith`/`StartsWith` trả sai kết quả.
+
 ## [2.1.0] - 2026-12-02
 
 ### Added

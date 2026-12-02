@@ -6,7 +6,10 @@ namespace Vtcong.Utils
 {
 	public class TimeUtils
 	{
+		// mốc 01/01/2015 giờ máy, quy về UTC một lần: số giây tính trên UTC nên không lệch khi chuyển giờ mùa hè,
+		// còn với múi giờ không có giờ mùa hè (như Việt Nam) giá trị trùng với bản cũ, dữ liệu đã lưu vẫn dùng được
 		private static readonly DateTime Jan1st2015 = new DateTime(2015, 1, 1, 0, 0, 0, DateTimeKind.Local);
+		private static readonly DateTime Jan1st2015Utc = Jan1st2015.ToUniversalTime();
 
 		public static readonly string dateFormat = "dd/MMM/yyyy";
 		public static readonly string timeFormat = "HH:mm:ss";
@@ -15,14 +18,15 @@ namespace Vtcong.Utils
 		public static readonly int secondsPerMinute = 60;
 		public static readonly int secondsPerHour = 60 * 60;
 		public static readonly int secondPerWeek = secondsPerDay * 7;
-		private static StringBuilder strBuilder = new StringBuilder();
+		private static readonly StringBuilder strBuilder = new StringBuilder();
 
 
 		static int deltaSecondsWithServer { get; set; }
 
+		/// <summary>Đồng bộ với giờ server (số giây từ 01/01/2015), các hàm Get... sau đó trả về giờ server.</summary>
 		public static void Setup(int currentTimeServer)
 		{
-			int currentTimeClient = (int) ((DateTime.Now - Jan1st2015).TotalSeconds);
+			int currentTimeClient = (int) SecondsSinceEpoch(DateTime.UtcNow);
 
 			deltaSecondsWithServer = currentTimeServer - currentTimeClient;
 
@@ -31,34 +35,30 @@ namespace Vtcong.Utils
 #endif
 		}
 
+		private static double SecondsSinceEpoch(DateTime time) => (time.ToUniversalTime() - Jan1st2015Utc).TotalSeconds;
+
 		#region Convert
 
+		/// <summary>Số giây từ 01/01/2015 tới <paramref name="time"/>. Thời điểm trước 2015 trả về 0.</summary>
 		public static ulong ConvertToTimeInSecond(DateTime time)
 		{
-			ulong timeInSecond = (ulong) ((time - Jan1st2015).TotalSeconds);
-
-			return timeInSecond;
+			double seconds = SecondsSinceEpoch(time);
+			return seconds <= 0 ? 0UL : (ulong) seconds;
 		}
 
 		public static DateTime ConvertToDateTime(int timeSecond)
 		{
-			DateTime time = Jan1st2015.Add(new TimeSpan(timeSecond * TimeSpan.TicksPerSecond));
-
-			return time;
+			return Jan1st2015Utc.AddSeconds(timeSecond).ToLocalTime();
 		}
 
 		public static DateTime ConvertToDateTimeLong(long timeSecond)
 		{
-			DateTime time = Jan1st2015.Add(new TimeSpan(timeSecond * TimeSpan.TicksPerSecond));
-
-			return time;
+			return Jan1st2015Utc.AddSeconds(timeSecond).ToLocalTime();
 		}
 
 		public static long ConvertToTimeInSecondLong(DateTime time)
 		{
-			long timeInSecond = (long) ((time - Jan1st2015).TotalSeconds);
-
-			return timeInSecond;
+			return (long) SecondsSinceEpoch(time);
 		}
 
 		#endregion
@@ -67,7 +67,7 @@ namespace Vtcong.Utils
 
 		public static int GetCurrentTimeInSecond()
 		{
-			int now = (int) ((DateTime.Now - Jan1st2015).TotalSeconds);
+			int now = (int) SecondsSinceEpoch(DateTime.UtcNow);
 			now += deltaSecondsWithServer;
 
 			return now;
@@ -75,8 +75,8 @@ namespace Vtcong.Utils
 
 		public static long GetCurrentTimeInMilisecond()
 		{
-			long now = (long) ((DateTime.Now - Jan1st2015).TotalMilliseconds);
-			now += deltaSecondsWithServer * 1000;
+			long now = (long) (DateTime.UtcNow - Jan1st2015Utc).TotalMilliseconds;
+			now += deltaSecondsWithServer * 1000L;
 
 			return now;
 		}
@@ -92,20 +92,16 @@ namespace Vtcong.Utils
 		public static ulong GetTodayMidnightTimeInSecond()
 		{
 			DateTime now = DateTime.Now.AddSeconds(deltaSecondsWithServer);
-			DateTime midNightTime = (new DateTime(now.Year, now.Month, now.Day, 0, 0, 0));
+			DateTime midNightTime = new DateTime(now.Year, now.Month, now.Day, 0, 0, 0, DateTimeKind.Local);
 
-			ulong midNightTimeInSecond = ConvertToTimeInSecond(midNightTime);
-
-			return midNightTimeInSecond;
+			return ConvertToTimeInSecond(midNightTime);
 		}
 
 		public static ulong GetMidnightTimeOfDate(DateTime date)
 		{
-			DateTime midNightTime = (new DateTime(date.Year, date.Month, date.Day, 0, 0, 0));
+			DateTime midNightTime = new DateTime(date.Year, date.Month, date.Day, 0, 0, 0, date.Kind);
 
-			ulong midNightTimeInSecond = ConvertToTimeInSecond(midNightTime);
-
-			return midNightTimeInSecond;
+			return ConvertToTimeInSecond(midNightTime);
 		}
 
 		#endregion
@@ -128,96 +124,44 @@ namespace Vtcong.Utils
 
 		public static string GetDayOfWeekName(int day)
 		{
-			string result = string.Empty;
-
 			switch (day)
 			{
-				case 0:
-					result = "Sunday";
-					break;
-
-				case 1:
-					result = "Monday";
-					break;
-
-				case 2:
-					result = "Tuesday";
-					break;
-
-				case 3:
-					result = "Wednesday";
-					break;
-
-				case 4:
-					result = "Thursday";
-					break;
-
-				case 5:
-					result = "Friday";
-					break;
-
-				case 6:
-					result = "Saturday";
-					break;
+				case 0: return "Sunday";
+				case 1: return "Monday";
+				case 2: return "Tuesday";
+				case 3: return "Wednesday";
+				case 4: return "Thursday";
+				case 5: return "Friday";
+				case 6: return "Saturday";
+				default: return string.Empty;
 			}
-
-			return result;
 		}
 
+		/// <summary>Hai đơn vị lớn nhất khác 0: "1d:2h", "2h:30m", "30m 5s", "45s". Không dương thì "0s".</summary>
 		public static string FormatTime(long timeInSeconds)
 		{
+			if (timeInSeconds <= 0) return "0s";
+
 			strBuilder.Clear();
-			int meaningfulIndex = 0;
-			if (timeInSeconds > 0)
-			{
-				TimeSpan timeSpan = TimeSpan.FromSeconds(timeInSeconds);
+			TimeSpan timeSpan = TimeSpan.FromSeconds(timeInSeconds);
+			int parts = 0;
+			string separator = null;
 
-				if (timeSpan.Days > 0)
-				{
-					strBuilder.AppendFormat("{0:0}d:", timeSpan.Days);
-					meaningfulIndex++;
-				}
-
-				if (timeSpan.Hours > 0)
-				{
-					meaningfulIndex++;
-					strBuilder.AppendFormat("{0:0}h", timeSpan.Hours);
-					if (meaningfulIndex < 2)
-					{
-						strBuilder.AppendFormat(":", timeSpan.Hours);
-					}
-				}
-
-				if (meaningfulIndex < 2)
-				{
-					if (timeSpan.Minutes > 0)
-					{
-						meaningfulIndex++;
-						strBuilder.AppendFormat("{0:0}m", timeSpan.Minutes);
-						if (meaningfulIndex < 2)
-						{
-							strBuilder.AppendFormat(" ", timeSpan.Hours);
-						}
-					}
-				}
-
-				if (meaningfulIndex < 2)
-				{
-					if (timeSpan.Seconds > 0)
-					{
-						meaningfulIndex++;
-						strBuilder.AppendFormat("{0}s", timeSpan.Seconds);
-					}
-				}
-
-				//strBuilder.AppendFormat("{0}s", timeSpan.Seconds);
-			}
-			else
-			{
-				strBuilder.Append("0s");
-			}
+			Append((int) timeSpan.TotalDays, "d", ":");
+			Append(timeSpan.Hours, "h", ":");
+			Append(timeSpan.Minutes, "m", " ");
+			Append(timeSpan.Seconds, "s", null);
 
 			return strBuilder.ToString();
+
+			void Append(int value, string unit, string nextSeparator)
+			{
+				if (parts >= 2 || value <= 0) return;
+				if (parts == 1) strBuilder.Append(separator);
+				strBuilder.Append(value).Append(unit);
+				separator = nextSeparator;
+				parts++;
+			}
 		}
 
 		public static DateTime GetThisWeekDay(DateTime currentDate, DayOfWeek dow)

@@ -39,7 +39,7 @@ namespace Vtcong.Utils
                 TypeCache.TryGetValue(name, out type);
                 if(ReferenceEquals(type, null))
                 {
-                    if(Assemblies == null || Assemblies.Any()) { Assemblies = GetAllAssemblies(); }
+                    if(Assemblies == null || !Assemblies.Any()) { Assemblies = GetAllAssemblies(); }
                     foreach(var asm in Assemblies.Where(assembly => !AssemblyNames.Contains(assembly.FullName)))
                     {
                         AssemblyNames.Add(asm.FullName);
@@ -68,7 +68,7 @@ namespace Vtcong.Utils
             }
             catch(Exception e)
             {
-                Debug.LogError(string.Format("QReflection - Get Type by Qualified Name : Can't find the type - {0} - with the exception." + e, name));
+                Debug.LogError($"QReflection - Get Type by Qualified Name : Can't find the type - {name} - with the exception {e}");
                 return null;
             }
         }

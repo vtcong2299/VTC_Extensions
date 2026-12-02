@@ -6,9 +6,6 @@ namespace Vtcong.Utils
 {
     public static class EncryptionUtils
     {
-        private static byte[] auxVector;
-        private static string auxString;
-
         public static byte[] EncryptString(string toEncrypt, byte[] aesKey, byte[] aesIV)
         {
             if(string.IsNullOrEmpty(toEncrypt))
@@ -18,14 +15,14 @@ namespace Vtcong.Utils
             if(aesIV == null || aesIV.Length != 16)
             { UnityEngine.Debug.LogError("Encryption IV is null or has illegal length!"); throw new ArgumentException("Encryption IV is null or has illegal length!"); }
 
-            auxVector = null;
+            byte[] auxVector;
 
             using(Aes enAes = Aes.Create())
             {
                 enAes.Key = aesKey;
                 enAes.IV = aesIV;
 
-                ICryptoTransform encryptor = enAes.CreateEncryptor(enAes.Key, enAes.IV);
+                using ICryptoTransform encryptor = enAes.CreateEncryptor(enAes.Key, enAes.IV);
 
                 using(MemoryStream msEncrypt = new MemoryStream())
                 {
@@ -51,14 +48,14 @@ namespace Vtcong.Utils
             if(aesIV == null || aesIV.Length != 16)
             { UnityEngine.Debug.LogError("Encryption IV is null or has illegal length!"); throw new ArgumentException("Encryption IV is null or has illegal length!"); }
 
-            auxString = string.Empty;
+            string auxString;
 
             using(Aes decAes = Aes.Create())
             {
                 decAes.Key = aesKey;
                 decAes.IV = aesIV;
 
-                ICryptoTransform decryptor = decAes.CreateDecryptor(decAes.Key, decAes.IV);
+                using ICryptoTransform decryptor = decAes.CreateDecryptor(decAes.Key, decAes.IV);
 
                 using(MemoryStream msDecrypt = new MemoryStream(toDecrypt))
                 {
