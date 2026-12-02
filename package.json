@@ -1,0 +1,17 @@
+{
+  "name": "com.vtcong.extensions",
+  "version": "1.0.0",
+  "displayName": "VTC Extensions",
+  "description": "Ham mo rong (Transform, Vector, String, List, Dictionary, Color, DateTime...) va Utils (ma hoa, thoi gian, doi so, rung, thiet bi, validate, reflection).",
+  "unity": "2021.3",
+  "author": {
+    "name": "vtcong2299",
+    "url": "https://github.com/vtcong2299"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vtcong2299/VTC_Extensions.git"
+  },
+  "keywords": ["extensions", "utility", "unity"],
+  "dependencies": {}
+}
