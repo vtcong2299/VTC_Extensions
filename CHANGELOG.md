@@ -4,6 +4,11 @@ Tất cả thay đổi đáng chú ý của VTC Extensions được ghi ở đâ
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 đánh số theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [3.0.1] - 2026-12-02
+
+### Fixed
+- `Vector2Utils.Zero` là field `static` sửa được từ bên ngoài, giờ là `readonly`.
+
 ## [3.0.0] - 2026-12-02
 
 ### Removed

@@ -1,6 +1,6 @@
 {
   "name": "com.vtcong.extensions",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "displayName": "VTC Extensions",
   "description": "Ham mo rong (Transform, Vector, String, List, Dictionary, Color, DateTime...) va Utils (ma hoa, thoi gian, doi so, rung, thiet bi, validate, reflection).",
   "unity": "2021.3",

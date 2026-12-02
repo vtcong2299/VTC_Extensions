@@ -59,6 +59,6 @@ namespace Vtcong.Utils
 
     public static class Vector2Utils
     {
-        public static Vector2 Zero = Vector2.zero;
+        public static readonly Vector2 Zero = Vector2.zero;
     }
 }
