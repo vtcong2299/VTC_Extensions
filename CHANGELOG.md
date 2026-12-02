@@ -4,6 +4,18 @@ Tất cả thay đổi đáng chú ý của VTC Extensions được ghi ở đâ
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 đánh số theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [1.1.0] - 2026-12-02
+
+### Added
+- Thư mục `Runtime/Others` với các component dùng chung:
+  - `CameraForward` (namespace `Vtcong.Extensions`): xoay object luôn hướng về camera đang hiển thị,
+    tuỳ chọn khoá trục Y và lật 180 độ. Bỏ qua camera Overlay khi project dùng URP.
+  - `QuickOutline` kèm shader và material trong `Resources/Materials`.
+  - `Scroll_Texture`: cuộn texture tại chỗ cho RawImage, Image, Renderer và TMP.
+  - `ArrowToTarget`, `ScrollingArrow` kèm prefab, material, shader: mũi tên chỉ đường cho tutorial.
+  - `BigNumberExtension`, `BotPoint`, `SC_FPSCounter`, chuyển từ VTC Core.
+- Phụ thuộc VTC Custom Behaviour (tự cài) và `com.unity.ugui`.
+
 ## [1.0.1] - 2026-12-02
 
 ### Fixed
