@@ -13,7 +13,7 @@ Unity > **Window > Package Manager > + > Add package from git URL**:
 https://github.com/vtcong2299/VTC_Extensions.git
 ```
 
-Không phụ thuộc package nào khác. Assembly runtime: `vtcong.extensions.runtime`.
+Không phụ thuộc package nào khác. Assembly: `vtcong.extensions.runtime`, `vtcong.extensions.editor` (chỉ Editor).
 
 ## Cập nhật
 
@@ -30,3 +30,8 @@ using Vtcong.Utils;
 var darker = Color.red.Darker();
 var seconds = TimeUtils.ConvertToTimeInSecond(System.DateTime.Now);
 ```
+
+## Công cụ Editor
+
+**Apply Prefabs** (`GameObject > Apply Prefabs` hoặc `MyTool > Apply Prefabs`, phím tắt Ctrl+Shift+Z):
+apply tất cả prefab instance đang chọn về prefab gốc. Object không phải prefab instance được bỏ qua.

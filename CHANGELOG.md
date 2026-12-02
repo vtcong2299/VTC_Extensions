@@ -4,6 +4,13 @@ Tất cả thay đổi đáng chú ý của VTC Extensions được ghi ở đâ
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 đánh số theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [2.1.0] - 2026-12-02
+
+### Added
+- Assembly Editor `vtcong.extensions.editor` với menu **Apply Prefabs** (`GameObject > Apply Prefabs`,
+  `MyTool > Apply Prefabs`, Ctrl+Shift+Z): apply các prefab instance đang chọn về prefab gốc. Object
+  không phải prefab instance được bỏ qua kèm cảnh báo. Chuyển từ VTC Core.
+
 ## [2.0.0] - 2026-12-02
 
 ### Removed
